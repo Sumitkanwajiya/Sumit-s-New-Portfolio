@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ShieldCheck, Loader2, Sparkles, AlertCircle, FileText, Send, RefreshCw, FolderOpen } from "lucide-react";
 import GoogleDriveImporter from "./GoogleDriveImporter";
+import { API_BASE_URL } from "../config";
 
 export default function AiPortfolioAnalyzer() {
   const [formData, setFormData] = useState({
@@ -48,7 +49,7 @@ export default function AiPortfolioAnalyzer() {
     setAnalysis("");
 
     try {
-      const response = await fetch("/api/analyze", {
+      const response = await fetch(`${API_BASE_URL}/api/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

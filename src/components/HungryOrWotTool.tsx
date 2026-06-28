@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Sparkles, Brain, Clock, HelpCircle, AlertCircle, Loader2 } from "lucide-react";
+import { API_BASE_URL } from "../config";
 
 interface DishRecommendation {
   dishName: string;
@@ -31,7 +32,7 @@ export default function HungryOrWotTool() {
     setRecommendation(null);
 
     try {
-      const response = await fetch("/api/mood-recommend", {
+      const response = await fetch(`${API_BASE_URL}/api/mood-recommend`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ state: mood }),

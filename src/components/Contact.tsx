@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Send, Loader2, Sparkles, CheckCircle2, AlertCircle, RefreshCw, Calendar, Mail, Compass } from "lucide-react";
+import { API_BASE_URL } from "../config";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -36,7 +37,7 @@ export default function Contact() {
     setSuccess(false);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

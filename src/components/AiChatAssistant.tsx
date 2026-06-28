@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { MessageSquare, X, Send, Loader2, Sparkles, AlertCircle } from "lucide-react";
+import { API_BASE_URL } from "../config";
 
 interface Message {
   role: "user" | "assistant";
@@ -40,7 +41,7 @@ export default function AiChatAssistant() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: updatedMessages }),
