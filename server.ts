@@ -14,15 +14,13 @@ app.use(express.json());
 
 // 1. HTTP Security Headers & CORS Middleware
 app.use((req, res, next) => {
-  // CORS Configuration
-  const allowedOrigins = [
-    "https://sumit-s-new-portfolio-m6dyfhxxq-sumits-projects-09a93627.vercel.app",
-    "http://localhost:5173",
-    "http://localhost:3000"
-  ];
   const origin = req.headers.origin;
-  if (origin && allowedOrigins.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
+  if (origin) {
+    const isLocalhost = origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:");
+    const isVercel = origin.endsWith(".vercel.app") || origin === "https://vercel.app";
+    if (isLocalhost || isVercel) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+    }
   }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
